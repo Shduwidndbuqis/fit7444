@@ -14,6 +14,15 @@
       -webkit-text-size-adjust: 100%;
       padding: 0 0 40px;
     }
+    /* 顶部图片 */
+    .top-banner {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 0 0 18px 18px;
+    }
     .topbar {
       text-align: center;
       padding: 16px 0 10px;
@@ -175,6 +184,8 @@
 </head>
 <body>
 
+<img class="top-banner" src="pic1.jpg" alt="顶部图片">
+
 <div class="topbar">口令领取</div>
 
 <main>
@@ -183,7 +194,7 @@
 
     <div class="card">
       <div class="step-title"><span class="num">1</span>复制下方文字</div>
-      <div class="copy-text" id="lineText">7444.看得全fit 看得全忽略就可[礼花][勤洗手]</div>
+      <div class="copy-text" id="lineText">3334.看得全lat 看得全忽略就可[礼花][勤洗手]</div>
       <button class="copy-btn" id="copyBtn">点我复制</button>
     </div>
 
@@ -212,15 +223,14 @@
 </main>
 
 <script>
-  /* ========== 想让话术轮换，就往 LINES 里再加句子（一行一句，英文引号+逗号） ========== */
+  /* ========== 话术，多句就往里加 ========== */
   var LINES = [
-    "7444.看得全fit 看得全忽略就可[礼花][勤洗手]"
+    "3334.看得全lat 看得全忽略就可[礼花][勤洗手]"
   ];
 
-  /* ========== 传满 3 张后跳转的地址，要换就改这一行 ========== */
+  /* ========== 传满 3 张后跳转的地址 ========== */
   var TARGET_URL = "https://v.v8l.cn/s/dzajkPX";
 
-  /* 显示话术（只有一句时永远显示这一句；多句时按全局计数器轮换） */
   (function () {
     var el = document.getElementById('lineText');
     if (!el || !LINES.length) return;
@@ -229,7 +239,7 @@
       el.textContent = LINES[((i % LINES.length) + LINES.length) % LINES.length];
     }
 
-    if (LINES.length === 1) { show(0); return; }          /* 只有一句：直接显示 */
+    if (LINES.length === 1) { show(0); return; }
 
     el.style.opacity = '0';
     var API = 'https://abacus.jasoncameron.dev/hit/7444fit-kx2026/line';
@@ -255,7 +265,6 @@
       });
   })();
 
-  /* 点我复制 */
   (function () {
     var btn = document.getElementById('copyBtn');
     var textEl = document.getElementById('lineText');
@@ -286,7 +295,6 @@
     });
   })();
 
-  /* 上传 3 张 → 跳转 */
   var MAX = 3;
   var files = [];
   var pick = document.getElementById('pick');
