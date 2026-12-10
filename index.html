@@ -49,16 +49,18 @@
       text-align: center;
     }
     .card.c2 { border-left-color: #ffbb55; }
-    /* 示例截图卡：图片铺满，不留内边距 */
+    /* 示例截图卡：图片缩小居中 */
     .card.shot {
-      padding: 0;
-      overflow: hidden;
+      padding: 12px;
       line-height: 0;
     }
     .card.shot img {
       display: block;
-      width: 100%;
+      width: 70%;
+      max-width: 250px;
       height: auto;
+      margin: 0 auto;
+      border-radius: 12px;
     }
     .card.c3 {
       border-left: none;
@@ -237,7 +239,7 @@
 <script>
   /* ========== 话术：一行一句，第一句排最上面，其余排在"打开抖音"下面 ========== */
   var COPY_LINES = [
-    "浏览器7444",
+    "浏揽器7444",
     ".fit"
   ];
 
